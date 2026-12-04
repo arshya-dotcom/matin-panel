@@ -8,12 +8,17 @@
 <style>
 :root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c;--warn:#ffb020}
 *{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 600px at 100% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:20px 16px 48px}
-.wrap{max-width:720px;margin:0 auto}h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:720px;margin:0 auto}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+header.top .right{text-align:right}
+header.top .left{text-align:left;margin-inline-start:auto}
+.creator{color:var(--muted);font-size:.9rem;background:#1c2744;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.creator strong{color:var(--text);font-weight:700}
+h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pill{background:#1c2744;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:.82rem}.pill strong{color:var(--good)}
 .panel{background:linear-gradient(180deg,#172038,#121a2e);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
-.panel h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-input{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-family:inherit;font-size:.9rem}
 .btn{border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
 .btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:#1c2744;color:var(--text);border:1px solid var(--line)}.btn.copy{padding:8px 12px;font-size:.85rem}.btn.sm{padding:8px 12px;font-size:.85rem}
 .hint{color:var(--muted);font-size:.85rem;line-height:1.7;margin:10px 0 0}
@@ -22,7 +27,6 @@ input{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--tex
 .rank{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#1c2744;color:var(--muted);font-weight:700}
 .title{font-weight:700;font-size:1.05rem}.sub{color:var(--muted);font-size:.8rem;margin-top:2px}.ping{color:var(--good);font-weight:700}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123;color:#fff;padding:10px 16px;border-radius:999px;display:none;border:1px solid var(--line);z-index:9}
-.note{border-right:3px solid var(--warn);padding-right:10px;color:var(--muted);font-size:.84rem}
 .status{color:var(--muted);font-size:.9rem;min-height:1.4em}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:middle;margin-left:6px}
 @keyframes s{to{transform:rotate(360deg)}}
@@ -30,28 +34,26 @@ input{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--tex
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>متین</h1>
-<div class="badge">
-<span class="pill">حجم نمایشی: <strong>۱۰۰ گیگ</strong></span>
-<span class="pill">مدت: <strong>نامحدود</strong></span>
-<span class="pill">نود: <strong id="count">—</strong></span>
-</div>
+<header class="top">
+  <div class="right">
+    <h1>متین</h1>
+    <div class="badge">
+      <span class="pill">حجم نمایشی: <strong>۱۰۰ گیگ</strong></span>
+      <span class="pill">مدت: <strong>نامحدود</strong></span>
+      <span class="pill">نود: <strong id="count">—</strong></span>
+    </div>
+  </div>
+  <div class="left">
+    <div class="creator">سازنده: <strong>عرشیا</strong></div>
+  </div>
 </header>
 <section class="panel">
-<h2>سابسکریپشن متین</h2>
-<p class="hint">در v2rayNG → Subscriptions → نام «متین» → Update</p>
-<div class="row" style="margin:10px 0">
-<input id="subUrl" readonly value="https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt" style="direction:ltr;text-align:left"/>
-</div>
-<div class="row">
-<button class="btn" type="button" onclick="copyText(document.getElementById('subUrl').value,'لینک ساب کپی شد')">کپی لینک ساب</button>
-<button class="btn ghost" type="button" id="btnB64" onclick="copyText(window.B64||'','Base64 کپی شد')">کپی Base64 لیست</button>
-</div>
-<p class="hint note">با هر رفرش، پنل از منابع زنده می‌خواند و روی نت خودت زمان پاسخ را اندازه می‌گیرد تا سریع‌ترها اول بیایند. نام کانفیگ فقط پرچم و کشور است.</p>
-</section>
-<section class="panel">
-<h2>سریع‌ترین‌ها <button class="btn sm ghost" type="button" id="btnRefresh">بروزرسانی</button></h2>
+<h2>سریع‌ترین‌ها
+  <span class="row">
+    <button class="btn sm ghost" type="button" id="btnB64">کپی همه</button>
+    <button class="btn sm ghost" type="button" id="btnRefresh">بروزرسانی</button>
+  </span>
+</h2>
 <p class="status" id="status">در حال آماده‌سازی…</p>
 <div class="cards" id="cards"></div>
 </section>
@@ -118,7 +120,6 @@ async function probe(host, timeout){
 const geoCache={};
 async function geo(host){
   if(geoCache[host]) return geoCache[host];
-  // only for IPv4
   if(!/^\d+\.\d+\.\d+\.\d+$/.test(host)){
     const res={cc:'',country:host,flag:'🌐'}; geoCache[host]=res; return res;
   }
@@ -160,7 +161,6 @@ async function refresh(){
   try{
     const text=await loadSources();
     let links=parseLinks(text);
-    // prefer 443, dedupe host
     const seen=new Set(); const uniq=[];
     for(const u of links){
       const h=hostOf(u); const p=portOf(u);
@@ -168,7 +168,6 @@ async function refresh(){
       if(p!==443) continue;
       seen.add(h); uniq.push(u);
     }
-    // keep source order bias, probe first 24 from user network
     const sample=uniq.slice(0,24);
     setStatus('<span class="spin"></span> اندازه‌گیری سرعت روی نت شما ('+sample.length+' نود)…');
     const measured=[];
@@ -203,6 +202,7 @@ async function refresh(){
 }
 
 document.getElementById('btnRefresh').onclick=refresh;
+document.getElementById('btnB64').onclick=function(){copyText(window.B64||'','همه کانفیگ‌ها کپی شد')};
 refresh();
 </script>
 </body>
