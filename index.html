@@ -4,99 +4,80 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-<meta http-equiv="Pragma" content="no-cache"/>
-<title>متین | پنل کانفیگ</title>
+<title>پنل کانفیگ</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c}
 *{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 600px at 100% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:20px 16px 48px}
 .wrap{max-width:720px;margin:0 auto}
 header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-header.top .right{text-align:right}
-header.top .left{text-align:left;margin-inline-start:auto}
-.creator{color:var(--muted);font-size:.9rem;background:#1c2744;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
-.creator strong{color:var(--text);font-weight:700}
-h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{background:#1c2744;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:.82rem}.pill strong{color:var(--good)}
+header.top .left{margin-inline-start:auto;text-align:left}
+.creator{color:var(--muted);font-size:.9rem;background:#1c2744;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.creator strong{color:var(--text)}
+h1{margin:0 0 4px;font-size:1.45rem}.subh{color:var(--muted);font-size:.85rem}
 .panel{background:linear-gradient(180deg,#172038,#121a2e);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
 .panel h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
-.btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:#1c2744;color:var(--text);border:1px solid var(--line)}.btn.copy{padding:8px 12px;font-size:.85rem}.btn.sm{padding:8px 12px;font-size:.85rem}
+.btn.ghost{background:#1c2744;color:var(--text);border:1px solid var(--line)}.btn.copy{padding:8px 12px;font-size:.85rem}.btn.sm{padding:8px 12px;font-size:.85rem}
 .hint{color:var(--muted);font-size:.85rem;line-height:1.7;margin:10px 0 0}
 .cards{display:flex;flex-direction:column;gap:10px}
 .card{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .rank{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#1c2744;color:var(--muted);font-weight:700}
-.title{font-weight:700;font-size:1.05rem}.sub{color:var(--muted);font-size:.8rem;margin-top:2px}.ping{color:var(--good);font-weight:700}
+.title{font-weight:700;font-size:1.05rem}.meta2{color:var(--muted);font-size:.8rem;margin-top:2px}.ping{color:var(--good);font-weight:700}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123;color:#fff;padding:10px 16px;border-radius:999px;display:none;border:1px solid var(--line);z-index:9}
-.status{color:var(--muted);font-size:.9rem;min-height:1.4em}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:middle;margin-left:6px}
-@keyframes s{to{transform:rotate(360deg)}}
+.status{color:var(--muted);font-size:.88rem;margin-bottom:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="right">
-    <h1>متین</h1>
-    <div class="badge">
-      <span class="pill">حجم نمایشی: <strong>۱۰۰ گیگ</strong></span>
-      <span class="pill">مدت: <strong>نامحدود</strong></span>
-      <span class="pill">نود: <strong id="count">—</strong></span>
-    </div>
+  <div>
+    <h1>کانفیگ‌های زنده</h1>
+    <div class="subh">فقط نودهایی که با تونل واقعی (xray) جواب ۲۰۴ دادند</div>
   </div>
-  <div class="left">
-    <div class="creator">سازنده: <strong>عرشیا</strong></div>
-  </div>
+  <div class="left"><div class="creator">سازنده: <strong>عرشیا</strong></div></div>
 </header>
 
 <section class="panel">
-<h2>سریع‌ترین‌ها
+<h2>لیست
   <span class="row">
     <button class="btn sm ghost" type="button" id="btnB64">کپی همه</button>
-    <button class="btn sm ghost" type="button" id="btnRefresh">بروزرسانی</button>
+    <button class="btn sm ghost" type="button" id="btnRefresh">بارگذاری دوباره</button>
   </span>
 </h2>
-<p class="status" id="status">در حال آماده‌سازی…</p>
+<p class="status" id="status"></p>
 <div class="cards" id="cards"></div>
 </section>
 
 <section class="panel">
 <h2>راهنما</h2>
-<p class="hint">Mux خاموش. اگر Reality قطع شد فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش. پینگ نسبی است و با همراه اول ممکن است فرق کند.</p>
+<p class="hint">مرورگر نمی‌تواند VLESS را مثل v2rayNG تست کند؛ این لیست با تست تونل واقعی ساخته شده. Mux خاموش. Reality اگر قطع شد: فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش. پینگ از سرور تست است و روی همراه اول ممکن است فرق کند.</p>
 </section>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-/* v2 no-sub */
-const SOURCES = [
-  'https://cdn.jsdelivr.net/gh/mehrtat/vless-collector@main/vless.txt',
-  'https://raw.githubusercontent.com/mehrtat/vless-collector/main/vless.txt',
-  'https://cdn.jsdelivr.net/gh/mehrtat/vless-collector@main/sub.txt'
-];
-const FA = {US:'آمریکا',CA:'کانادا',DE:'آلمان',NL:'هلند',FR:'فرانسه',GB:'انگلیس',TR:'ترکیه',FI:'فنلاند',SE:'سوئد',PL:'لهستان',EE:'استونی',BG:'بلغارستان',JP:'ژاپن',SG:'سنگاپور',AE:'امارات',RU:'روسیه',IR:'ایران',CH:'سوئیس',IT:'ایتالیا',ES:'اسپانیا',AT:'اتریش',CZ:'چک',RO:'رومانی',UA:'اوکراین',HK:'هنگ‌کنگ',KR:'کره',IN:'هند',BR:'برزیل'};
-const FLAG = {US:'🇺🇸',CA:'🇨🇦',DE:'🇩🇪',NL:'🇳🇱',FR:'🇫🇷',GB:'🇬🇧',TR:'🇹🇷',FI:'🇫🇮',SE:'🇸🇪',PL:'🇵🇱',EE:'🇪🇪',BG:'🇧🇬',JP:'🇯🇵',SG:'🇸🇬',AE:'🇦🇪',RU:'🇷🇺',IR:'🇮🇷',CH:'🇨🇭',IT:'🇮🇹',ES:'🇪🇸',AT:'🇦🇹',CZ:'🇨🇿',RO:'🇷🇴',UA:'🇺🇦',HK:'🇭🇰',KR:'🇰🇷',IN:'🇮🇳',BR:'🇧🇷'};
+/* real xray-verified snapshot — no fake browser ping */
+const NODES = [{"flag":"🇺🇸","country":"آمریکا","ms":147,"uri":"vless://719b9354-45e2-4718-8709-d965b64554db@2.24.124.64:443?security=reality&type=tcp&sni=www.cloudflare.com&fp=firefox&flow=xtls-rprx-vision&sid=9f1fc5a631ef3126&pbk=zpXR6Y36C8qUCIVk2p_j8C9KGeBk5xisLw66j3WFOls&encryption=none#%F0%9F%87%BA%F0%9F%87%B8%20%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7"},{"flag":"🇺🇸","country":"آمریکا","ms":159,"uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.163:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a#%F0%9F%87%BA%F0%9F%87%B8%20%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7"},{"flag":"🇨🇦","country":"کانادا","ms":321,"uri":"vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?encryption=none&security=tls&type=ws&host=farsnewsir.pages.dev&path=%2F&sni=farsnewsir.pages.dev&alpn=http%2F1.1&fp=chrome#%F0%9F%87%A8%F0%9F%87%A6%20%DA%A9%D8%A7%D9%86%D8%A7%D8%AF%D8%A7"},{"flag":"🇩🇪","country":"آلمان","ms":422,"uri":"vless://711c018e-2692-4aa8-93f3-544d83fcd16c@jdwabxe.cvewfjg.shop:443?encryption=none&security=reality&flow=xtls-rprx-vision&type=tcp&sni=www.cloudflare.com&fp=chrome&pbk=HyVSZ2OyySwXT-xRhTAqoiuYflIaj_b0Jxm7S1Iq9hs&sid=7a76f3c4b9dd#%F0%9F%87%A9%F0%9F%87%AA%20%D8%A2%D9%84%D9%85%D8%A7%D9%86"},{"flag":"🇳🇱","country":"هلند","ms":501,"uri":"vless://501a2da5-cb22-4a3f-915e-e3b821d1d62d@87.199.205.28:443?security=reality&encryption=none&pbk=W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=vkvd754.okcdn.ru&sid=dd3519f8d7626e05#%F0%9F%87%B3%F0%9F%87%B1%20%D9%87%D9%84%D9%86%D8%AF"},{"flag":"🇫🇮","country":"فنلاند","ms":716,"uri":"vless://22ddd10f-c3c9-5f31-a315-1b8928b4a38c@77.83.247.149:443?security=reality&encryption=none&pbk=RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA&type=tcp&flow=xtls-rprx-vision&sni=www.cloudflare.com&sid=1b430b2d#%F0%9F%87%AB%F0%9F%87%AE%20%D9%81%D9%86%D9%84%D8%A7%D9%86%D8%AF"},{"flag":"🇳🇱","country":"هلند","ms":1169,"uri":"vless://e2f3ddd0-10f1-421f-b684-4c943986da65@45.86.61.133:443?security=reality&encryption=none&pbk=GwjzHvbNB5Wn6Jj7E3WSc5pc32bjeJCvv9yf0ibDnRs&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=deepl.com&sid=15affa0af66dfc79#%F0%9F%87%B3%F0%9F%87%B1%20%D9%87%D9%84%D9%86%D8%AF"},{"flag":"🇩🇪","country":"آلمان","ms":1744,"uri":"vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@16b245t.us15.safetunn.shop:443?security=reality&encryption=none&pbk=LCOMFxjgoOz3L7FfYyCllOAGFiF1r_I8D_h3DI8LOHc&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=16b245t.us15.safetunn.shop&sid=3cf39a81d92c6ad4#%F0%9F%87%A9%F0%9F%87%AA%20%D8%A2%D9%84%D9%85%D8%A7%D9%86"},{"flag":"🇳🇱","country":"هلند","ms":1784,"uri":"vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@df1fa7t.fi6.hopnode.icu:443?security=reality&encryption=none&pbk=ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=df1fa7t.fi6.hopnode.icu&sid=371542a1abe2b9f7#%F0%9F%87%B3%F0%9F%87%B1%20%D9%87%D9%84%D9%86%D8%AF"}];
 
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.style.display='none',1600)}
-async function copyText(text,msg){if(!text){toast('هنوز لیست آماده نیست');return}try{await navigator.clipboard.writeText(text);toast(msg||'کپی شد')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'کپی شد')}}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'کپی شد')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'کپی شد')}}
 function copyUri(btn){copyText(btn.closest('.card').dataset.uri,'کانفیگ کپی شد')}
-function parseLinks(text){const re=/vless:\/\/[^\s<>"']+/g;const out=[];let m;while((m=re.exec(text)))out.push(m[0].replace(/[>,;]+$/,'').split('#')[0]);return out}
-function hostPort(u){try{return u.split('@')[1].split('?')[0]}catch(e){return null}}
-function hostOf(u){const hp=hostPort(u);return hp?hp.split(':')[0]:null}
-function portOf(u){const hp=hostPort(u);if(!hp)return 0;const i=hp.lastIndexOf(':');return i>=0?parseInt(hp.slice(i+1),10):0}
-async function fetchText(url){const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw new Error('http');return await r.text()}finally{clearTimeout(t)}}
-async function loadSources(){const texts=[];for(const url of SOURCES){try{texts.push(await fetchText(url))}catch(e){}}if(!texts.length)throw new Error('none');return texts.join('\n')}
-async function probe(host,timeout){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);const t0=performance.now();try{await fetch('https://'+host+'/',{mode:'no-cors',cache:'no-store',signal:ctrl.signal})}catch(e){}clearTimeout(timer);return Math.round(performance.now()-t0)}
-const geoCache={};
-async function geo(host){if(geoCache[host])return geoCache[host];if(!/^\d+\.\d+\.\d+\.\d+$/.test(host)){const res={country:host,flag:'🌐'};geoCache[host]=res;return res}try{const r=await fetch('https://ipwho.is/'+host,{cache:'force-cache'});const j=await r.json();if(j&&j.success!==false){const cc=(j.country_code||'').toUpperCase();const res={country:FA[cc]||j.country||cc||'نامشخص',flag:FLAG[cc]||'🌐'};geoCache[host]=res;return res}}catch(e){}const res={country:'نامشخص',flag:'🌐'};geoCache[host]=res;return res}
 function nameOf(n){return n.flag+' '+n.country}
-function withRemark(uri,name){return uri.split('#')[0]+'#'+encodeURIComponent(name)}
-function setStatus(html){document.getElementById('status').innerHTML=html}
-function render(nodes){const cards=document.getElementById('cards');cards.innerHTML='';document.getElementById('count').textContent=nodes.length;window.B64=btoa(unescape(encodeURIComponent(nodes.map(n=>n.uri).join('\n')+'\n')));nodes.forEach((n,i)=>{const el=document.createElement('article');el.className='card';el.dataset.uri=n.uri;el.innerHTML='<div class="rank">'+(i+1)+'</div><div class="meta"><div class="title">'+nameOf(n)+'</div><div class="sub"><span class="ping">~'+n.ms+' ms</span> (نسبی)</div></div><button type="button" class="btn copy" onclick="copyUri(this)">کپی</button>';cards.appendChild(el)})}
-async function refresh(){const btn=document.getElementById('btnRefresh');btn.disabled=true;setStatus('<span class="spin"></span> در حال گرفتن لیست زنده…');document.getElementById('cards').innerHTML='';try{const text=await loadSources();const links=parseLinks(text);const seen=new Set();const uniq=[];for(const u of links){const h=hostOf(u);const p=portOf(u);if(!h||seen.has(h)||p!==443)continue;seen.add(h);uniq.push(u)}const sample=uniq.slice(0,24);setStatus('<span class="spin"></span> اندازه‌گیری سرعت روی نت شما ('+sample.length+' نود)…');const measured=[];for(let i=0;i<sample.length;i+=6){const chunk=sample.slice(i,i+6);const parts=await Promise.all(chunk.map(async u=>{const host=hostOf(u);const ms=await probe(host,2800);return{uri:u,host,ms}}));measured.push(...parts)}measured.sort((a,b)=>a.ms-b.ms);const top=measured.slice(0,12);setStatus('<span class="spin"></span> تشخیص کشور…');const nodes=[];for(const m of top){const g=await geo(m.host);const n={flag:g.flag,country:g.country,ms:m.ms,host:m.host};n.uri=withRemark(m.uri,nameOf(n));nodes.push(n)}render(nodes);setStatus('به‌روز شد · '+new Date().toLocaleTimeString('fa-IR')+' · از سریع به کند')}catch(e){setStatus('خطا در بروزرسانی. دوباره بزن.');toast('بروزرسانی ناموفق')}finally{btn.disabled=false}}
-document.getElementById('btnRefresh').onclick=refresh;
-document.getElementById('btnB64').onclick=function(){copyText(window.B64||'','همه کانفیگ‌ها کپی شد')};
-refresh();
+function render(nodes){
+  const cards=document.getElementById('cards'); cards.innerHTML='';
+  window.B64=btoa(unescape(encodeURIComponent(nodes.map(n=>n.uri).join('\n')+'\n')));
+  nodes.forEach((n,i)=>{
+    const el=document.createElement('article');
+    el.className='card'; el.dataset.uri=n.uri;
+    el.innerHTML='<div class="rank">'+(i+1)+'</div><div><div class="title">'+nameOf(n)+'</div><div class="meta2"><span class="ping">'+n.ms+' ms</span> · تست تونل واقعی</div></div><button type="button" class="btn copy" onclick="copyUri(this)">کپی</button>';
+    cards.appendChild(el);
+  });
+  document.getElementById('status').textContent=nodes.length+' کانفیگ زنده · مرتب از سریع به کند';
+}
+document.getElementById('btnB64').onclick=function(){copyText(window.B64||'','همه کپی شد')};
+document.getElementById('btnRefresh').onclick=function(){location.reload()};
+render(NODES);
 </script>
 </body>
 </html>
