@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
 <title>متین | پنل کانفیگ</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c;--warn:#ffb020}
+:root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c}
 *{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 600px at 100% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:20px 16px 48px}
 .wrap{max-width:720px;margin:0 auto}
 header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
@@ -47,6 +49,7 @@ h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap
     <div class="creator">سازنده: <strong>عرشیا</strong></div>
   </div>
 </header>
+
 <section class="panel">
 <h2>سریع‌ترین‌ها
   <span class="row">
@@ -57,6 +60,7 @@ h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap
 <p class="status" id="status">در حال آماده‌سازی…</p>
 <div class="cards" id="cards"></div>
 </section>
+
 <section class="panel">
 <h2>راهنما</h2>
 <p class="hint">Mux خاموش. اگر Reality قطع شد فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش. پینگ نسبی است و با همراه اول ممکن است فرق کند.</p>
@@ -64,6 +68,7 @@ h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap
 </div>
 <div class="toast" id="toast"></div>
 <script>
+/* v2 no-sub */
 const SOURCES = [
   'https://cdn.jsdelivr.net/gh/mehrtat/vless-collector@main/vless.txt',
   'https://raw.githubusercontent.com/mehrtat/vless-collector/main/vless.txt',
@@ -75,132 +80,20 @@ const FLAG = {US:'🇺🇸',CA:'🇨🇦',DE:'🇩🇪',NL:'🇳🇱',FR:'🇫�
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.style.display='none',1600)}
 async function copyText(text,msg){if(!text){toast('هنوز لیست آماده نیست');return}try{await navigator.clipboard.writeText(text);toast(msg||'کپی شد')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'کپی شد')}}
 function copyUri(btn){copyText(btn.closest('.card').dataset.uri,'کانفیگ کپی شد')}
-
-function parseLinks(text){
-  const re=/vless:\/\/[^\s<>"']+/g; const out=[]; let m;
-  while((m=re.exec(text))) out.push(m[0].replace(/[>,;]+$/,'').split('#')[0]);
-  return out;
-}
-function hostPort(u){
-  try{const p=u.split('@')[1].split('?')[0]; return p;}catch(e){return null}
-}
-function hostOf(u){const hp=hostPort(u); return hp?hp.split(':')[0]:null}
-function portOf(u){const hp=hostPort(u); if(!hp)return 0; const i=hp.lastIndexOf(':'); return i>=0?parseInt(hp.slice(i+1),10):0}
-
-async function fetchText(url){
-  const ctrl=new AbortController();
-  const t=setTimeout(()=>ctrl.abort(),12000);
-  try{
-    const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});
-    if(!r.ok) throw new Error('http');
-    return await r.text();
-  } finally { clearTimeout(t); }
-}
-
-async function loadSources(){
-  const texts=[];
-  for(const url of SOURCES){
-    try{ texts.push(await fetchText(url)); }catch(e){}
-  }
-  if(!texts.length) throw new Error('هیچ منبعی لود نشد');
-  return texts.join('\n');
-}
-
-async function probe(host, timeout){
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(), timeout);
-  const t0=performance.now();
-  try{
-    await fetch('https://'+host+'/',{mode:'no-cors',cache:'no-store',signal:ctrl.signal});
-  }catch(e){}
-  clearTimeout(timer);
-  return Math.round(performance.now()-t0);
-}
-
+function parseLinks(text){const re=/vless:\/\/[^\s<>"']+/g;const out=[];let m;while((m=re.exec(text)))out.push(m[0].replace(/[>,;]+$/,'').split('#')[0]);return out}
+function hostPort(u){try{return u.split('@')[1].split('?')[0]}catch(e){return null}}
+function hostOf(u){const hp=hostPort(u);return hp?hp.split(':')[0]:null}
+function portOf(u){const hp=hostPort(u);if(!hp)return 0;const i=hp.lastIndexOf(':');return i>=0?parseInt(hp.slice(i+1),10):0}
+async function fetchText(url){const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw new Error('http');return await r.text()}finally{clearTimeout(t)}}
+async function loadSources(){const texts=[];for(const url of SOURCES){try{texts.push(await fetchText(url))}catch(e){}}if(!texts.length)throw new Error('none');return texts.join('\n')}
+async function probe(host,timeout){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);const t0=performance.now();try{await fetch('https://'+host+'/',{mode:'no-cors',cache:'no-store',signal:ctrl.signal})}catch(e){}clearTimeout(timer);return Math.round(performance.now()-t0)}
 const geoCache={};
-async function geo(host){
-  if(geoCache[host]) return geoCache[host];
-  if(!/^\d+\.\d+\.\d+\.\d+$/.test(host)){
-    const res={cc:'',country:host,flag:'🌐'}; geoCache[host]=res; return res;
-  }
-  try{
-    const r=await fetch('https://ipwho.is/'+host,{cache:'force-cache'});
-    const j=await r.json();
-    if(j && j.success!==false){
-      const cc=(j.country_code||'').toUpperCase();
-      const res={cc, country: FA[cc]||j.country||cc||'نامشخص', flag: FLAG[cc]||'🌐'};
-      geoCache[host]=res; return res;
-    }
-  }catch(e){}
-  const res={cc:'',country:'نامشخص',flag:'🌐'}; geoCache[host]=res; return res;
-}
-
+async function geo(host){if(geoCache[host])return geoCache[host];if(!/^\d+\.\d+\.\d+\.\d+$/.test(host)){const res={country:host,flag:'🌐'};geoCache[host]=res;return res}try{const r=await fetch('https://ipwho.is/'+host,{cache:'force-cache'});const j=await r.json();if(j&&j.success!==false){const cc=(j.country_code||'').toUpperCase();const res={country:FA[cc]||j.country||cc||'نامشخص',flag:FLAG[cc]||'🌐'};geoCache[host]=res;return res}}catch(e){}const res={country:'نامشخص',flag:'🌐'};geoCache[host]=res;return res}
 function nameOf(n){return n.flag+' '+n.country}
 function withRemark(uri,name){return uri.split('#')[0]+'#'+encodeURIComponent(name)}
-
 function setStatus(html){document.getElementById('status').innerHTML=html}
-function render(nodes){
-  const cards=document.getElementById('cards');
-  cards.innerHTML='';
-  document.getElementById('count').textContent=nodes.length;
-  window.B64=btoa(unescape(encodeURIComponent(nodes.map(n=>n.uri).join('\n')+'\n')));
-  nodes.forEach((n,i)=>{
-    const el=document.createElement('article');
-    el.className='card';
-    el.dataset.uri=n.uri;
-    el.innerHTML='<div class="rank">'+(i+1)+'</div><div class="meta"><div class="title">'+nameOf(n)+'</div><div class="sub"><span class="ping">~'+n.ms+' ms</span> (نسبی)</div></div><button type="button" class="btn copy" onclick="copyUri(this)">کپی</button>';
-    cards.appendChild(el);
-  });
-}
-
-async function refresh(){
-  const btn=document.getElementById('btnRefresh');
-  btn.disabled=true;
-  setStatus('<span class="spin"></span> در حال گرفتن لیست زنده…');
-  document.getElementById('cards').innerHTML='';
-  try{
-    const text=await loadSources();
-    let links=parseLinks(text);
-    const seen=new Set(); const uniq=[];
-    for(const u of links){
-      const h=hostOf(u); const p=portOf(u);
-      if(!h||seen.has(h)) continue;
-      if(p!==443) continue;
-      seen.add(h); uniq.push(u);
-    }
-    const sample=uniq.slice(0,24);
-    setStatus('<span class="spin"></span> اندازه‌گیری سرعت روی نت شما ('+sample.length+' نود)…');
-    const measured=[];
-    const batchSize=6;
-    for(let i=0;i<sample.length;i+=batchSize){
-      const chunk=sample.slice(i,i+batchSize);
-      const parts=await Promise.all(chunk.map(async u=>{
-        const host=hostOf(u);
-        const ms=await probe(host, 2800);
-        return {uri:u, host, ms};
-      }));
-      measured.push(...parts);
-    }
-    measured.sort((a,b)=>a.ms-b.ms);
-    const top=measured.slice(0,12);
-    setStatus('<span class="spin"></span> تشخیص کشور…');
-    const nodes=[];
-    for(const m of top){
-      const g=await geo(m.host);
-      const n={flag:g.flag, country:g.country, ms:m.ms, host:m.host};
-      n.uri=withRemark(m.uri, nameOf(n));
-      nodes.push(n);
-    }
-    render(nodes);
-    setStatus('به‌روز شد · '+new Date().toLocaleTimeString('fa-IR')+' · مرتب‌شده از سریع به کند');
-  }catch(e){
-    setStatus('خطا در بروزرسانی. نت یا فیلتر منبع را چک کن و دوباره بزن.');
-    toast('بروزرسانی ناموفق');
-  }finally{
-    btn.disabled=false;
-  }
-}
-
+function render(nodes){const cards=document.getElementById('cards');cards.innerHTML='';document.getElementById('count').textContent=nodes.length;window.B64=btoa(unescape(encodeURIComponent(nodes.map(n=>n.uri).join('\n')+'\n')));nodes.forEach((n,i)=>{const el=document.createElement('article');el.className='card';el.dataset.uri=n.uri;el.innerHTML='<div class="rank">'+(i+1)+'</div><div class="meta"><div class="title">'+nameOf(n)+'</div><div class="sub"><span class="ping">~'+n.ms+' ms</span> (نسبی)</div></div><button type="button" class="btn copy" onclick="copyUri(this)">کپی</button>';cards.appendChild(el)})}
+async function refresh(){const btn=document.getElementById('btnRefresh');btn.disabled=true;setStatus('<span class="spin"></span> در حال گرفتن لیست زنده…');document.getElementById('cards').innerHTML='';try{const text=await loadSources();const links=parseLinks(text);const seen=new Set();const uniq=[];for(const u of links){const h=hostOf(u);const p=portOf(u);if(!h||seen.has(h)||p!==443)continue;seen.add(h);uniq.push(u)}const sample=uniq.slice(0,24);setStatus('<span class="spin"></span> اندازه‌گیری سرعت روی نت شما ('+sample.length+' نود)…');const measured=[];for(let i=0;i<sample.length;i+=6){const chunk=sample.slice(i,i+6);const parts=await Promise.all(chunk.map(async u=>{const host=hostOf(u);const ms=await probe(host,2800);return{uri:u,host,ms}}));measured.push(...parts)}measured.sort((a,b)=>a.ms-b.ms);const top=measured.slice(0,12);setStatus('<span class="spin"></span> تشخیص کشور…');const nodes=[];for(const m of top){const g=await geo(m.host);const n={flag:g.flag,country:g.country,ms:m.ms,host:m.host};n.uri=withRemark(m.uri,nameOf(n));nodes.push(n)}render(nodes);setStatus('به‌روز شد · '+new Date().toLocaleTimeString('fa-IR')+' · از سریع به کند')}catch(e){setStatus('خطا در بروزرسانی. دوباره بزن.');toast('بروزرسانی ناموفق')}finally{btn.disabled=false}}
 document.getElementById('btnRefresh').onclick=refresh;
 document.getElementById('btnB64').onclick=function(){copyText(window.B64||'','همه کانفیگ‌ها کپی شد')};
 refresh();
