@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>متین | پنل کانفیگ</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 600px at 100% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:20px 16px 48px}
+.wrap{max-width:720px;margin:0 auto}h1{margin:0 0 6px;font-size:1.55rem}.badge{display:inline-flex;gap:8px;flex-wrap:wrap}
+.pill{background:#1c2744;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:.82rem}.pill strong{color:var(--good)}
+.panel{background:linear-gradient(180deg,#172038,#121a2e);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:1.05rem}.row{display:flex;gap:8px;flex-wrap:wrap}
+input{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-family:inherit;font-size:.9rem}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:#1c2744;color:var(--text);border:1px solid var(--line)}.btn.copy{padding:8px 12px;font-size:.85rem}
+.hint{color:var(--muted);font-size:.85rem;line-height:1.7;margin:10px 0 0}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.rank{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#1c2744;color:var(--muted);font-weight:700}
+.title{font-weight:700}.sub{color:var(--muted);font-size:.82rem;margin-top:2px;direction:ltr;text-align:right}.ping{color:var(--good);font-weight:700}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123;color:#fff;padding:10px 16px;border-radius:999px;display:none;border:1px solid var(--line);z-index:9}
+.note{border-right:3px solid var(--warn);padding-right:10px;color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>متین</h1>
+<div class="badge">
+<span class="pill">حجم نمایشی: <strong>۱۰۰ گیگ</strong></span>
+<span class="pill">مدت: <strong>نامحدود</strong></span>
+<span class="pill">نود زنده: <strong id="count">—</strong></span>
+</div>
+</header>
+<section class="panel">
+<h2>سابسکریپشن متین</h2>
+<p class="hint">در v2rayNG → Subscriptions → نام را «متین» بگذار و Update بزن.</p>
+<div class="row" style="margin:10px 0">
+<input id="subUrl" readonly value="https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt" style="direction:ltr;text-align:left"/>
+</div>
+<div class="row">
+<button class="btn" type="button" onclick="copyText(document.getElementById('subUrl').value,'لینک ساب کپی شد')">کپی لینک ساب</button>
+<button class="btn ghost" type="button" onclick="copyText(B64,'Base64 کپی شد')">کپی Base64 لیست</button>
+</div>
+<p class="hint note">۱۰۰ گیگ فقط نمایش است. پینگ‌ها از سرور تست‌اند و روی همراه اول ممکن است فرق کند.</p>
+</section>
+<section class="panel">
+<h2>بهترین کانفیگ‌های زنده</h2>
+<div class="cards" id="cards"></div>
+</section>
+<section class="panel">
+<h2>راهنما</h2>
+<p class="hint">Mux خاموش. Reality: فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸ اگر قطع شد. WS: فرگمنت خاموش. اول CF را امتحان کن.</p>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const NODES = [{"ms":84,"flag":"🇺🇸","country":"United States","proto":"Reality","ip":"169.40.42.163","port":443,"uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.163:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a#%D9%85%D8%AA%DB%8C%D9%86-US-1"},{"ms":150,"flag":"🇺🇸","country":"United States","proto":"Reality","ip":"45.144.112.55","port":443,"uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a#%D9%85%D8%AA%DB%8C%D9%86-US-2"},{"ms":174,"flag":"🇺🇸","country":"United States","proto":"Reality","ip":"2.24.124.64","port":443,"uri":"vless://719b9354-45e2-4718-8709-d965b64554db@2.24.124.64:443?security=reality&type=tcp&sni=www.cloudflare.com&fp=firefox&flow=xtls-rprx-vision&sid=9f1fc5a631ef3126&pbk=zpXR6Y36C8qUCIVk2p_j8C9KGeBk5xisLw66j3WFOls&encryption=none#%D9%85%D8%AA%DB%8C%D9%86-US-3"},{"ms":239,"flag":"🇨🇦","country":"Canada","proto":"WS","ip":"188.114.98.0","port":443,"uri":"vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?encryption=none&security=tls&type=ws&host=farsnewsir.pages.dev&path=%2F&sni=farsnewsir.pages.dev&alpn=http%2F1.1&fp=chrome#%D9%85%D8%AA%DB%8C%D9%86-CF"}];
+const B64 = btoa(unescape(encodeURIComponent(NODES.map(n=>n.uri).join('\n')+'\n')));
+document.getElementById('count').textContent = NODES.length;
+const cards = document.getElementById('cards');
+NODES.forEach((n,i)=>{
+  const el=document.createElement('article');
+  el.className='card';
+  el.dataset.uri=n.uri;
+  el.innerHTML=`<div class=\"rank\">${i+1}</div><div class=\"meta\"><div class=\"title\">${n.flag} ${n.country} · ${n.proto}</div><div class=\"sub\">${n.ip}:${n.port} · <span class=\"ping\">${n.ms} ms</span></div></div><button type=\"button\" class=\"btn copy\" onclick=\"copyUri(this)\">کپی</button>`;
+  cards.appendChild(el);
+});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.style.display='none',1600)}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'کپی شد')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'کپی شد')}}
+function copyUri(btn){copyText(btn.closest('.card').dataset.uri,'کانفیگ کپی شد')}
+</script>
+</body>
+</html>
