@@ -1,1 +1,139 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<title>پنل کانفیگ</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--line:#243056;--text:#e8eefc;--muted:#9aa8c7;--accent:#5b8cff;--good:#3dd68c}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 600px at 100% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:20px 16px 48px}
+.wrap{max-width:720px;margin:0 auto}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+header.top .left{margin-inline-start:auto;text-align:left}
+.creator{color:var(--muted);font-size:.9rem;background:#1c2744;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.creator strong{color:var(--text)}
+h1{margin:0 0 4px;font-size:1.45rem}.subh{color:var(--muted);font-size:.85rem}
+.panel{background:linear-gradient(180deg,#172038,#121a2e);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:#1c2744;color:var(--text);border:1px solid var(--line)}.btn.copy{padding:8px 12px;font-size:.85rem}.btn.sm{padding:8px 12px;font-size:.85rem}
+.hint{color:var(--muted);font-size:.85rem;line-height:1.7;margin:10px 0 0}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.rank{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#1c2744;color:var(--muted);font-weight:700}
+.title{font-weight:700;font-size:1.05rem}.meta2{color:var(--muted);font-size:.8rem;margin-top:2px}.ping{color:var(--good);font-weight:700}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123;color:#fff;padding:10px 16px;border-radius:999px;display:none;border:1px solid var(--line);z-index:9}
+.status{color:var(--muted);font-size:.88rem;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>کانفیگ‌های زنده</h1>
+    <div class="subh">پورت ۴۴۳ · تست تونل واقعی · مرتب‌شده بر اساس تأخیر</div>
+  </div>
+  <div class="left"><div class="creator">سازنده: <strong>عرشیا</strong></div></div>
+</header>
+
+<section class="panel">
+<h2>لیست
+  <span class="row">
+    <button class="btn sm ghost" type="button" id="btnB64">کپی همه</button>
+    <button class="btn sm ghost" type="button" id="btnRefresh">بارگذاری دوباره</button>
+  </span>
+</h2>
+<p class="status" id="status"></p>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="panel">
+<h2>راهنما</h2>
+<p class="hint">کانفیگ‌ها با تونل واقعی (xray + curl) تست شده‌اند و فقط مواردی که زیر ۲۰۰۰ میلی‌ثانیه پاسخ ۲۰۴ دادند نگه داشته شده‌اند. نام فقط پرچم و نام فارسی کشور است. Mux خاموش. Reality اگر قطع شد: فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش. پینگ واقعی روی دستگاه خودتان ممکن است متفاوت باشد.</p>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* tunnel-tested with xray socks + curl generate_204, port 443 only, unique hosts, geo-tagged, sorted by latency */
+const NODES = [
+  {
+    "flag": "🇺🇸",
+    "country": "آمریکا",
+    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.74:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=ios&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
+    "ms": 87
+  },
+  {
+    "flag": "🇺🇸",
+    "country": "آمریکا",
+    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
+    "ms": 131
+  },
+  {
+    "flag": "🇬🇧",
+    "country": "انگلستان",
+    "uri": "vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@178.107.54.36:443?security=reality&encryption=none&pbk=oL6Lhe9gy1kVs8l62niPjY68Fhn2K5fL-hF3v5FdIEQ&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=api.guidalence.org&sid=be15ef12ff45",
+    "ms": 321
+  },
+  {
+    "flag": "🇱🇹",
+    "country": "لیتوانی",
+    "uri": "vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@lt.glassgrove.cloud:443?security=reality&encryption=none&pbk=QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=lt.glassgrove.cloud&sid=a1ab5a56bcca15",
+    "ms": 582
+  },
+  {
+    "flag": "🇬🇧",
+    "country": "انگلستان",
+    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@82.39.171.12:443?security=reality&type=tcp&packetEncoding=xudp&sni=yahoo.com&fp=ios&flow=xtls-rprx-vision&sid=c39cc7310a&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
+    "ms": 591
+  },
+  {
+    "flag": "🇫🇷",
+    "country": "فرانسه",
+    "uri": "vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@196.242.3.9:443?&security=reality&pbk=9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w&sid=81aa48dc17a132ee&fp=chrome&sni=c12d96t.es7.h1clayd.click&type=tcp&headerType=none&host=c12d96t.es7.h1clayd.click&path=%2F",
+    "ms": 689
+  },
+  {
+    "flag": "🇩🇪",
+    "country": "آلمان",
+    "uri": "vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@e60764t.pl2.safetunn.shop:443?&security=reality&pbk=PELR6pxfhmhxKDgNzqGSF8TmZvlPs4qTzy6kPHcfDxU&sid=e28362d4f89cc20d&fp=chrome&sni=e60764t.pl2.safetunn.shop&type=tcp&headerType=none&host=e60764t.pl2.safetunn.shop&path=%2F",
+    "ms": 1023
+  },
+  {
+    "flag": "🇭🇰",
+    "country": "هنگ‌کنگ",
+    "uri": "vless://4fc9dc3d-0d57-49e7-9bc0-e323165241bf@8.210.92.38:443?&security=reality&flow=xtls-rprx-vision&pbk=vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA&sid=d78318845237d9a9&fp=chrome&sni=www.ebay.com&type=tcp&headerType=none&host=www.ebay.com&path=%2F",
+    "ms": 1412
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://bc058e69-0444-4c7b-98da-bd67f0b143da@130.12.242.106:443?security=reality&encryption=none&pbk=vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=deepl.com&sid=15affa0af66dfc79",
+    "ms": 1519
+  }
+];
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.style.display='none',1600)}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'کپی شد')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'کپی شد')}}
+function copyUri(btn){copyText(btn.closest('.card').dataset.uri,'کانفیگ کپی شد')}
+function nameOf(n){return n.flag+' '+n.country}
+function render(nodes){
+  const cards=document.getElementById('cards'); cards.innerHTML='';
+  window.B64=btoa(unescape(encodeURIComponent(nodes.map(n=>n.uri).join('\n')+'\n')));
+  nodes.forEach((n,i)=>{
+    const el=document.createElement('article');
+    el.className='card'; el.dataset.uri=n.uri;
+    const meta = n.ms != null ? '<span class="ping">'+n.ms+' ms</span> · تست تونل' : 'پورت ۴۴۳';
+    el.innerHTML='<div class="rank">'+(i+1)+'</div><div><div class="title">'+nameOf(n)+'</div><div class="meta2">'+meta+'</div></div><button type="button" class="btn copy" onclick="copyUri(this)">کپی</button>';
+    cards.appendChild(el);
+  });
+  document.getElementById('status').textContent=nodes.length+' کانفیگ زنده · تست تونل';
+}
+document.getElementById('btnB64').onclick=function(){copyText(window.B64||'','همه کپی شد')};
+document.getElementById('btnRefresh').onclick=function(){location.reload()};
+render(NODES);
+</script>
+</body>
+</html>
