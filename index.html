@@ -60,76 +60,76 @@ h1{margin:0 0 4px;font-size:1.45rem}.subh{color:var(--muted);font-size:.85rem}
 /* tunnel-tested with xray (socks + curl generate_204), port 443 only, unique hosts, geo-tagged, sorted by latency */
 const NODES = [
   {
+    "flag": "🇨🇦",
+    "country": "کانادا",
+    "uri": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?path=%2F%3FTELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=farsnewsir.pages.dev&type=ws&allowInsecure=0&sni=farsnewsir.pages.dev",
+    "ms": 43
+  },
+  {
     "flag": "🇺🇸",
     "country": "آمریکا",
     "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.89:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=yahoo.com%2F%3FTELEGRAM---Mehrosaboran&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
-    "ms": 155
+    "ms": 123
   },
   {
     "flag": "🇬🇧",
     "country": "انگلستان",
     "uri": "vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@178.107.54.36:443?security=reality&encryption=none&pbk=oL6Lhe9gy1kVs8l62niPjY68Fhn2K5fL-hF3v5FdIEQ&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=api.guidalence.org&sid=be15ef12ff45",
-    "ms": 333
-  },
-  {
-    "flag": "🇳🇱",
-    "country": "هلند",
-    "uri": "vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829",
-    "ms": 379
-  },
-  {
-    "flag": "🇳🇱",
-    "country": "هلند",
-    "uri": "vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?security=reality&encryption=none&pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=s2.frenchymyrsep.click&sid=b725584749527b07",
-    "ms": 380
-  },
-  {
-    "flag": "🇳🇱",
-    "country": "هلند",
-    "uri": "vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?&security=reality&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&sid=c71118d9399fb8c2&fp=chrome&sni=15d7fft.nl11.h1clayd.click&type=tcp&headerType=none&host=15d7fft.nl11.h1clayd.click&path=%2F",
-    "ms": 384
+    "ms": 324
   },
   {
     "flag": "🇬🇧",
     "country": "انگلستان",
     "uri": "vless://dbf3f074-3b18-43f3-b82a-debd8c879c69@136.176.68.34:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=a6040129ad7f4b74&pbk=Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo",
-    "ms": 387
+    "ms": 361
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829",
+    "ms": 366
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?security=reality&encryption=none&pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=s2.frenchymyrsep.click&sid=b725584749527b07",
+    "ms": 375
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?&security=reality&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&sid=c71118d9399fb8c2&fp=chrome&sni=15d7fft.nl11.h1clayd.click&type=tcp&headerType=none&host=15d7fft.nl11.h1clayd.click&path=%2F",
+    "ms": 377
   },
   {
     "flag": "🇫🇷",
     "country": "فرانسه",
     "uri": "vless://304bdd4b-a005-422d-a815-915b7b2552ea@mrs.safe-connect.info:443?security=reality&encryption=none&pbk=esThHTzCY1Bnk1N9vPbcROctLNmKsBkSy1fvDKJ2718&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=mrs.safe-connect.info&sid=dc1118338b14fbd8",
-    "ms": 412
+    "ms": 397
   },
   {
     "flag": "🇳🇱",
     "country": "هلند",
     "uri": "vless://501a2da5-cb22-4a3f-915e-e3b821d1d62d@87.199.205.28:443?security=reality&encryption=none&pbk=W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=vkvd754.okcdn.ru&sid=dd3519f8d7626e05",
-    "ms": 428
-  },
-  {
-    "flag": "🇩🇪",
-    "country": "آلمان",
-    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@de1.0a0.uk:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0",
-    "ms": 442
-  },
-  {
-    "flag": "🇳🇱",
-    "country": "هلند",
-    "uri": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.246:443?security=reality&encryption=none&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&type=grpc&serviceName=204adda7e3da&sni=717252g.nl8.h1clayd.click&sid=d3bd772514c87d28",
-    "ms": 451
+    "ms": 426
   },
   {
     "flag": "🇳🇴",
     "country": "نروژ",
     "uri": "vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@91.217.206.61:443?&security=reality&flow=xtls-rprx-vision&pbk=dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM&sid=e956f10dc81ca4e0&fp=chrome&sni=no2.starmy.store&type=tcp&headerType=none&host=no2.starmy.store&path=%2F",
-    "ms": 489
+    "ms": 460
   },
   {
-    "flag": "🇦🇪",
-    "country": "امارات",
-    "uri": "vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@144.31.130.140:443?&security=reality&flow=xtls-rprx-vision&pbk=nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo&sid=eda3fdbedf69a6a3&fp=chrome&sni=ae1.nfnpx.online&type=tcp&headerType=none&host=ae1.nfnpx.online&path=%2F",
-    "ms": 506
+    "flag": "🇩🇪",
+    "country": "آلمان",
+    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@de1.0a0.uk:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0",
+    "ms": 566
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.246:443?security=reality&encryption=none&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&type=grpc&serviceName=204adda7e3da&sni=717252g.nl8.h1clayd.click&sid=d3bd772514c87d28",
+    "ms": 749
   }
 ];
 
