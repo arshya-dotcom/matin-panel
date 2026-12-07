@@ -34,7 +34,7 @@ h1{margin:0 0 4px;font-size:1.45rem}.subh{color:var(--muted);font-size:.85rem}
 <header class="top">
   <div>
     <h1>کانفیگ‌های زنده</h1>
-    <div class="subh">پورت ۴۴۳ · از mehrtat (مرتب‌شده بر اساس تأخیر) · هاست یکتا</div>
+    <div class="subh">پورت ۴۴۳ · تست تونل با xray · هاست یکتا · مرتب‌شده بر اساس تأخیر</div>
   </div>
   <div class="left"><div class="creator">سازنده: <strong>عرشیا</strong></div></div>
 </header>
@@ -52,72 +52,84 @@ h1{margin:0 0 4px;font-size:1.45rem}.subh{color:var(--muted);font-size:.85rem}
 
 <section class="panel">
 <h2>راهنما</h2>
-<p class="hint">کانفیگ‌ها از منبع mehrtat (که با xray تست و بر اساس تأخیر مرتب شده) گرفته شده‌اند. فقط پورت ۴۴۳ و هاست‌های یکتا. نام فقط پرچم و نام فارسی کشور است. تست تونل محلی انجام نشده (xray در دسترس نبود). پینگ واقعی روی دستگاه خودتان ممکن است متفاوت باشد. Mux خاموش. Reality اگر قطع شد: فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش.</p>
+<p class="hint">کانفیگ‌ها از منبع mehrtat گرفته شده، فقط پورت ۴۴۳ و هاست‌های یکتا. با xray و درخواست به generate_204 تست تونل شده و فقط موارد زنده با تأخیر زیر ۲۰۰۰ میلی‌ثانیه نگه داشته شده‌اند. نام فقط پرچم و نام فارسی کشور است. پینگ واقعی روی دستگاه خودتان ممکن است متفاوت باشد. Mux خاموش. Reality اگر قطع شد: فرگمنت ۱-۳ / ۱۰-۳۰ / ۲-۸. برای WS فرگمنت خاموش.</p>
 </section>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-/* from mehrtat vless-collector (latency-sorted, xray-tested upstream), port 443 only, unique hosts, geo-tagged; no local tunnel test (xray unavailable) */
+/* verified with local xray tunnel test to https://www.gstatic.com/generate_204, latency under 2000ms, port 443 only, unique hosts, geo-tagged */
 const NODES = [
   {
     "flag": "🇨🇦",
     "country": "کانادا",
-    "uri": "vless://f2a73750-3087-48ff-a763-1348c15dce68@162.159.152.4:443?encryption=none&security=tls&sni=rAyAn-007.mAxImA.DpDnS.OrG&fp=chrome&insecure=0&allowInsecure=0&type=ws&host=rAyAn-007.mAxImA.DpDnS.OrG&path=%2F"
-  },
-  {
-    "flag": "🇨🇦",
-    "country": "کانادا",
-    "uri": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?path=%2F%3FTELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=farsnewsir.pages.dev&type=ws&allowInsecure=0&sni=farsnewsir.pages.dev"
+    "uri": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?path=%2F%3FTELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=farsnewsir.pages.dev&type=ws&allowInsecure=0&sni=farsnewsir.pages.dev",
+    "ms": 55
   },
   {
     "flag": "🇺🇸",
     "country": "آمریکا",
-    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.89:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=yahoo.com%2F%3FTELEGRAM---Mehrosaboran&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a"
-  },
-  {
-    "flag": "🇺🇸",
-    "country": "آمریکا",
-    "uri": "vless://b9aee925-137f-4bca-a8e4-218851200b6e@xray2-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=dl.google.com"
-  },
-  {
-    "flag": "🇺🇸",
-    "country": "آمریکا",
-    "uri": "vless://4d62984d-d8cf-44e1-bc39-beae60a75416@xray1-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=dl.google.com"
+    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.89:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=yahoo.com%2F%3FTELEGRAM---Mehrosaboran&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
+    "ms": 193
   },
   {
     "flag": "🇬🇧",
     "country": "انگلستان",
-    "uri": "vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@178.107.54.36:443?security=reality&encryption=none&pbk=oL6Lhe9gy1kVs8l62niPjY68Fhn2K5fL-hF3v5FdIEQ&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=api.guidalence.org&sid=be15ef12ff45"
-  },
-  {
-    "flag": "🇬🇧",
-    "country": "انگلستان",
-    "uri": "vless://dbf3f074-3b18-43f3-b82a-debd8c879c69@136.176.68.34:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=a6040129ad7f4b74&pbk=Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo"
+    "uri": "vless://dbf3f074-3b18-43f3-b82a-debd8c879c69@136.176.68.34:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=a6040129ad7f4b74&pbk=Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo",
+    "ms": 366
   },
   {
     "flag": "🇳🇱",
     "country": "هلند",
-    "uri": "vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?&security=reality&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&sid=c71118d9399fb8c2&fp=chrome&sni=15d7fft.nl11.h1clayd.click&type=tcp&headerType=none&host=15d7fft.nl11.h1clayd.click&path=%2F"
-  },
-  {
-    "flag": "🇳🇱",
-    "country": "هلند",
-    "uri": "vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829"
+    "uri": "vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829",
+    "ms": 367
   },
   {
     "flag": "🇫🇷",
     "country": "فرانسه",
-    "uri": "vless://304bdd4b-a005-422d-a815-915b7b2552ea@mrs.safe-connect.info:443?security=reality&encryption=none&pbk=esThHTzCY1Bnk1N9vPbcROctLNmKsBkSy1fvDKJ2718&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=mrs.safe-connect.info&sid=dc1118338b14fbd8"
+    "uri": "vless://304bdd4b-a005-422d-a815-915b7b2552ea@mrs.safe-connect.info:443?security=reality&encryption=none&pbk=esThHTzCY1Bnk1N9vPbcROctLNmKsBkSy1fvDKJ2718&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=mrs.safe-connect.info&sid=dc1118338b14fbd8",
+    "ms": 407
   },
   {
     "flag": "🇳🇱",
     "country": "هلند",
-    "uri": "vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?security=reality&encryption=none&pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=s2.frenchymyrsep.click&sid=b725584749527b07"
+    "uri": "vless://501a2da5-cb22-4a3f-915e-e3b821d1d62d@87.199.205.28:443?security=reality&encryption=none&pbk=W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=vkvd754.okcdn.ru&sid=dd3519f8d7626e05",
+    "ms": 433
+  },
+  {
+    "flag": "🇦🇪",
+    "country": "امارات",
+    "uri": "vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@144.31.130.140:443?&security=reality&flow=xtls-rprx-vision&pbk=nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo&sid=eda3fdbedf69a6a3&fp=chrome&sni=ae1.nfnpx.online&type=tcp&headerType=none&host=ae1.nfnpx.online&path=%2F",
+    "ms": 438
+  },
+  {
+    "flag": "🇳🇴",
+    "country": "نروژ",
+    "uri": "vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@91.217.206.61:443?&security=reality&flow=xtls-rprx-vision&pbk=dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM&sid=e956f10dc81ca4e0&fp=chrome&sni=no2.starmy.store&type=tcp&headerType=none&host=no2.starmy.store&path=%2F",
+    "ms": 457
   },
   {
     "flag": "🇩🇪",
     "country": "آلمان",
-    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@de1.0a0.uk:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0"
+    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@de1.0a0.uk:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0",
+    "ms": 572
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://e2f3ddd0-10f1-421f-b684-4c943986da65@45.86.61.133:443?security=reality&encryption=none&pbk=GwjzHvbNB5Wn6Jj7E3WSc5pc32bjeJCvv9yf0ibDnRs&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=qq&type=tcp&flow=xtls-rprx-vision&sni=deepl.com&sid=15affa0af66dfc79",
+    "ms": 592
+  },
+  {
+    "flag": "🇳🇱",
+    "country": "هلند",
+    "uri": "vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?&security=reality&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&sid=c71118d9399fb8c2&fp=chrome&sni=15d7fft.nl11.h1clayd.click&type=tcp&headerType=none&host=15d7fft.nl11.h1clayd.click&path=%2F",
+    "ms": 595
+  },
+  {
+    "flag": "🇬🇧",
+    "country": "انگلستان",
+    "uri": "vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@178.107.54.36:443?security=reality&encryption=none&pbk=oL6Lhe9gy1kVs8l62niPjY68Fhn2K5fL-hF3v5FdIEQ&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=api.guidalence.org&sid=be15ef12ff45",
+    "ms": 1351
   }
 ];
 
