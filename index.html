@@ -1,1 +1,116 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کانفیگ‌های زنده</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --accent: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #2d3a4f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1rem;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.creator { color: var(--muted); font-size: 0.9rem; }
+h1 { font-size: 1.5rem; font-weight: 700; }
+.nodes { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+.node {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.node-name { font-size: 1.1rem; font-weight: 600; }
+.node-ms { color: var(--muted); font-size: 0.85rem; margin-right: 0.5rem; }
+.copy-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.copy-btn:active { opacity: 0.8; }
+.guide {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.guide h2 { color: var(--text); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="creator">سازنده: عرشیا</div>
+  <h1>کانفیگ‌های زنده</h1>
+</header>
+<section class="nodes" id="list"></section>
+<section class="guide">
+  <h2>راهنمای استفاده</h2>
+  روی دکمه «کپی» بزنید، سپس در v2rayNG / v2rayN / Nekobox لینک را وارد کنید (Add from clipboard).
+  کانفیگ‌ها از منابع عمومی جمع‌آوری و فیلتر شده‌اند. استفاده با مسئولیت خودتان است.
+</section>
+<div class="toast" id="toast">کپی شد!</div>
+<script>
+const NODES = [{"name": "\ud83c\uddf3\ud83c\uddf1 \u0647\u0644\u0646\u062f", "uri": "vless://44ae52b9-76fc-444d-8e43-186b4384b80a@86.54.28.75:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=1d86d17709852910&pbk=PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU", "ms": 428}, {"name": "\ud83c\udde7\ud83c\uddfe \u0628\u0644\u0627\u0631\u0648\u0633", "uri": "vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@144.31.131.7:443?&security=reality&flow=xtls-rprx-vision&pbk=jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8&sid=9169314a19131b2f&fp=firefox&packet-encoding=xudp&sni=by1.nfnpx.online&type=tcp&headerType=none&host=by1.nfnpx.online&path=%2F", "ms": 551}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://ae63fc82-33cf-4e57-abf1-431067ee54ff@179.254.166.8:443?sni=rankbackoff.cleanfoodshop.org&type=grpc&serviceName=/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/&fp=firefox&security=tls", "ms": 739}, {"name": "\ud83c\udded\ud83c\uddf7 \u06a9\u0631\u0648\u0627\u0633\u06cc", "uri": "vless://6bdb99f8-ff57-48de-bc83-f81339e95337@45.95.169.31:443?sni=cloud-3ijg.sagereef.org&alpn=h2&type=grpc&serviceName=mobile.api.Event&fp=firefox&security=tls", "ms": 807}, {"name": "\ud83c\uddf7\ud83c\uddfa \u0631\u0648\u0633\u06cc\u0647", "uri": "vless://45e66283-51ea-4184-8104-bef27b73b989@9a7c6ct.msk5.hopnode.icu:443?security=reality&type=tcp&packetEncoding=xudp&sni=9a7c6ct.msk5.hopnode.icu&fp=chrome&flow=xtls-rprx-vision&sid=2c88f347d4db6b6c&pbk=lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4&encryption=none", "ms": 845}, {"name": "\ud83c\udded\ud83c\uddf7 \u06a9\u0631\u0648\u0627\u0633\u06cc", "uri": "vless://6bdb99f8-ff57-48de-bc83-f81339e95337@45.95.169.35:443?sni=pages-q2dd.sagereef.org&alpn=h2&type=grpc&serviceName=mobile.api.Event&fp=firefox&security=tls", "ms": 907}, {"name": "\ud83c\udded\ud83c\uddf7 \u06a9\u0631\u0648\u0627\u0633\u06cc", "uri": "vless://6bdb99f8-ff57-48de-bc83-f81339e95337@shop-2pbd.sagereef.org:443?sni=shop-2pbd.sagereef.org&alpn=h2&type=grpc&serviceName=mobile.api.Event&fp=firefox&security=tls", "ms": 978}, {"name": "\ud83c\uddf3\ud83c\uddf1 \u0647\u0644\u0646\u062f", "uri": "vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@195.206.235.114:443?mode=gun&security=reality&encryption=none&pbk=ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w&type=grpc&serviceName=df97e0be0d84&sni=85d9e9g.pl17.hopnode.icu&sid=5cbfeb6eeec6c9d0", "ms": 1057}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://308e77f3-497c-44e9-bdd7-fef91bde53ac@82.148.230.249:443?&security=reality&flow=xtls-rprx-vision&pbk=zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8&sid=ae003b493b7cb759&fp=safari&sni=www.apple.com&type=tcp&headerType=none&host=www.apple.com&path=%2F", "ms": 1224}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://eb5391dc-2b87-4141-9f8a-ce6956d8f979@168.119.97.118:443?security=reality&encryption=none&pbk=PCJTnX1bXxTj1kovn7SkKDWblbYkT4NAxhbHn_0Xw3E&headerType=none&fp=chrome&spx=%2F23e407b78105c99%3FTELEGRAM--BHb-Bub-B2lub-B2Hub-BHb-BHb-B2Hb-B2Hub-BHb-BHb--TELEGRAM&type=tcp&sni=images.apple.com&sid=ef94fb929a", "ms": 1609}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92@mcde.67resserv67.info:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=mcde.67resserv67.info&fp=firefox&pbk=4hvjCaGIMlFeWxMYoAWTNHQOaZkGvGQREOjB3Unn7iE&sid=29455a3a790acbd0&type=tcp&headerType=none", "ms": 1631}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://faf1e445-794c-4c2d-8838-ccd886c99e8b@de-fra-2.opentun.net:443?security=reality&encryption=none&pbk=6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=www.bing.com&sid=be7988e8", "ms": 1776}];
+const list = document.getElementById('list');
+const toast = document.getElementById('toast');
+NODES.forEach(n => {
+  const el = document.createElement('div');
+  el.className = 'node';
+  const ms = (n.ms != null) ? `<span class="node-ms">${n.ms} ms</span>` : '';
+  el.innerHTML = `<div><span class="node-name">${n.name}</span>${ms}</div><button class="copy-btn">کپی</button>`;
+  el.querySelector('button').onclick = () => {
+    navigator.clipboard.writeText(n.uri).then(() => {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    });
+  };
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>
