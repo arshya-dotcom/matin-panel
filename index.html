@@ -1,1 +1,114 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کانفیگ‌های زنده</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --accent: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #2d3a4f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1rem;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.creator { color: var(--muted); font-size: 0.9rem; }
+h1 { font-size: 1.5rem; font-weight: 700; }
+.nodes { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+.node {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.node-name { font-size: 1.1rem; font-weight: 600; }
+.copy-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.copy-btn:active { opacity: 0.8; }
+.guide {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.guide h2 { color: var(--text); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="creator">سازنده: عرشیا</div>
+  <h1>کانفیگ‌های زنده</h1>
+</header>
+<section class="nodes" id="list"></section>
+<section class="guide">
+  <h2>راهنمای استفاده</h2>
+  روی دکمه «کپی» بزنید، سپس در v2rayNG / v2rayN / Nekobox لینک را وارد کنید (Add from clipboard).
+  کانفیگ‌ها از منابع عمومی جمع‌آوری و فیلتر شده‌اند. استفاده با مسئولیت خودتان است.
+</section>
+<div class="toast" id="toast">کپی شد!</div>
+<script>
+const NODES = [{"name": "\ud83c\udde8\ud83c\udde6 \u06a9\u0627\u0646\u0627\u062f\u0627", "uri": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@188.114.98.0:443?encryption=none&security=tls&type=ws&host=farsnewsir.pages.dev&path=%2F%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&sni=farsnewsir.pages.dev&alpn=http%2F1.1&fp=unsafe&cs=TLS_AES_256_GCM_SHA384%3ATLS_CHACHA20_POLY1305_SHA256%3ATLS_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_RSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256&fm=%7B%22tcp%22%3A%20%5B%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%22tlshello%22%2C%20%22lengths%22%3A%20%5B%220%22%2C%20%22104%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%220%22%5D%2C%20%22maxSplit%22%3A%20%220%22%7D%7D%2C%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%221-1%22%2C%20%22lengths%22%3A%20%5B%22114%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%221%22%5D%2C%20%22maxSplit%22%3A%20%2211%22%7D%7D%5D%7D"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://b789f9f2-4c24-49f5-8c8d-d023b8777f3f@104.17.154.249:443?sni=senflarelink-node-kcf6kb.pages.dev&type=ws&host=senflarelink-node-kcf6kb.pages.dev&path=/fp=chrome&security=tls"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://1f8cf47a-b66a-4916-979f-26edfcf44eea@185.95.231.156:443?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=a3a578ab&pbk=8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.202:443?security=reality&type=tcp&packetEncoding=xudp&sni=yahoo.com&fp=ios&flow=xtls-rprx-vision&sid=c39cc7310a&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@169.40.42.89:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=/%3FTelegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&fp=ios&sid=c39cc7310a&sni=yahoo.com&type=tcp&flow=xtls-rprx-vision"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://bc912911-ebd1-4df7-85aa-8173ff03637c@82.148.230.250:443?type=tcp&security=reality&sni=www.apple.com&flow=xtls-rprx-vision&pbk=sgtRcZvxxrP1uoF_5nYyz4C_hTwemsil4MRR0CUljwg&sid=34d522eb873ccc55"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&security=reality&sid=c39cc7310a&sni=yahoo.com&type=tcp"}, {"name": "\ud83c\uddfa\ud83c\uddf8 \u0622\u0645\u0631\u06cc\u06a9\u0627", "uri": "vless://5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92@95.182.89.112:443?fp=chrome&type=tcp&pbk=kIHkTkaKAznnPmIJvJsyyNmGQTWGC4_PctHYIhOmN24&encryption=none&flow=xtls-rprx-vision&security=reality&headerType=none&sni=yahoo.com&sid=c39cc7310a"}, {"name": "\ud83c\uddf3\ud83c\uddf1 \u0647\u0644\u0646\u062f", "uri": "vless://23330bd9-62f9-0001-b0a2-41c7951bb51b@178.254.168.56:443?security=reality&encryption=none&pbk=6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=brointelengence.com&sid=1c3e8241a8743df9"}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92@144.31.62.205:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=31cge.67resserv67.info&pbk=ev-NKBEGGWsoiRwEuzzU-3SV5XsFyjSyDTi4F601MH0&sid=29455a3a790acbd0&type=tcp&headerType=none"}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://eb5391dc-2b87-4141-9f8a-ce6956d8f979@168.119.97.118:443?security=reality&encryption=none&pbk=PCJTnX1bXxTj1kovn7SkKDWblbYkT4NAxhbHn_0Xw3E&headerType=none&fp=chrome&spx=%2F23e407b78105c99%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp&sni=images.apple.com&sid=ef94fb929a"}, {"name": "\ud83c\udde9\ud83c\uddea \u0622\u0644\u0645\u0627\u0646", "uri": "vless://c23c9520-ae93-4380-8328-921fd7bedc5f@45.145.56.45:443?security=tls&alpn=http%2F1.1&encryption=none&insecure=0&fp=edge&type=grpc&allowInsecure=0&sni=45.145.56.78"}];
+const list = document.getElementById('list');
+const toast = document.getElementById('toast');
+NODES.forEach(n => {
+  const el = document.createElement('div');
+  el.className = 'node';
+  el.innerHTML = `<div class="node-name">${n.name}</div><button class="copy-btn">کپی</button>`;
+  el.querySelector('button').onclick = () => {
+    navigator.clipboard.writeText(n.uri).then(() => {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    });
+  };
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>
