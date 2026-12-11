@@ -95,7 +95,12 @@ h1 { font-size: 1.5rem; font-weight: 700; }
 </section>
 <div class="toast" id="toast">کپی شد!</div>
 <script>
-const NODES = [{"name":"🇩🇪 آلمان","uri":"vless://eb5391dc-2b87-4141-9f8a-ce6956d8f979@168.119.97.118:443?security=reality&encryption=none&pbk=PCJTnX1bXxTj1kovn7SkKDWblbYkT4NAxhbHn_0Xw3E&headerType=none&fp=chrome&spx=%2F23e407b78105c99%3FTELEGRAM--BHb-Bub-B2lub-B2Hub-BHb-BHb-B2Hb-B2Hub-BHb-BHb--TELEGRAM&type=tcp&sni=images.apple.com&sid=ef94fb929a","ms":430},{"name":"🇸🇪 سوئد","uri":"vless://aa6585db-b3fc-471b-9bff-3edbf7d24151@136.148.213.56:443?security=reality&encryption=none&pbk=UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=e9cc2et.se-p1.hopnode.icu&sid=a712c20c9ae9fc24","ms":448},{"name":"🇺🇸 آمریکا","uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a","ms":1232}];
+const NODES = [
+  {"name":"🇺🇸 آمریکا","uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&security=reality&sid=c39cc7310a&sni=yahoo.com&type=tcp","ms":151},
+  {"name":"🇩🇪 آلمان","uri":"vless://eb5391dc-2b87-4141-9f8a-ce6956d8f979@168.119.97.118:443?security=reality&encryption=none&pbk=PCJTnX1bXxTj1kovn7SkKDWblbYkT4NAxhbHn_0Xw3E&headerType=none&fp=chrome&spx=%2F23e407b78105c99%3FTELEGRAM--BHb-Bub-B2lub-B2Hub-BHb-BHb-B2Hb-B2Hub-BHb-BHb--TELEGRAM&type=tcp&sni=images.apple.com&sid=ef94fb929a","ms":626},
+  {"name":"🇸🇪 سوئد","uri":"vless://aa6585db-b3fc-471b-9bff-3edbf7d24151@136.148.213.56:443?security=reality&encryption=none&pbk=UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=e9cc2et.se-p1.hopnode.icu&sid=a712c20c9ae9fc24","ms":790},
+  {"name":"🇦🇺 استرالیا","uri":"vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@196.242.10.27:443?security=reality&encryption=none&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&headerType=none&type=tcp&sni=8d3887t.nl25.h1clayd.shop&sid=3c32e1d148f1b29c","ms":1095}
+];
 const list = document.getElementById("list");
 const toast = document.getElementById("toast");
 NODES.forEach(n => {
