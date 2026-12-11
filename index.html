@@ -95,28 +95,58 @@ h1 { font-size: 1.5rem; font-weight: 700; }
 </section>
 <div class="toast" id="toast">کپی شد!</div>
 <script>
-const NODES = [
+const NODES = 
+[
   {
-    "name": "🇩🇪 آلمان",
-    "ms": 820,
-    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@202.61.246.28:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0"
+    "name": "🇨🇦 کانادا",
+    "uri": "vless://afa524de-2b93-4be9-b846-6bc88d8a2ce1@188.114.98.0:443?security=tls&type=ws&host=1v5Vp5jsQ611A5dsm.PAges.dEV&path=%2Fvl%2Ffbo164EXEqNcjQ9WdWcK%3Fed%3D2560&sni=1v5Vp5jsQ611A5dsm.PAges.dEV&alpn=http%2F1.1&fp=unsafe&cs=TLS_AES_256_GCM_SHA384%3ATLS_CHACHA20_POLY1305_SHA256%3ATLS_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_RSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256&fm=%7B%22tcp%22%3A%20%5B%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%22tlshello%22%2C%20%22lengths%22%3A%20%5B%220%22%2C%20%22104%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%220%22%5D%2C%20%22maxSplit%22%3A%20%220%22%7D%7D%2C%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%221-1%22%2C%20%22lengths%22%3A%20%5B%22114%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%221%22%5D%2C%20%22maxSplit%22%3A%20%2211%22%7D%7D%5D%7D&headerType=none"
   },
   {
     "name": "🇺🇸 آمریکا",
-    "ms": 831,
-    "uri": "vless://3963f2bd-4aea-4461-b8e5-d485c76de9ce@154.9.247.40:443?&security=reality&flow=xtls-rprx-vision&pbk=5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I&sid=67e88077ab331caa&fp=chrome&sni=www.cloudflare.com&type=tcp&headerType=none&host=www.cloudflare.com&path=%2F"
+    "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&security=reality&sid=c39cc7310a&sni=yahoo.com&type=tcp"
   },
   {
     "name": "🇮🇱 اسرائیل",
-    "ms": 1032,
     "uri": "vless://45e66283-51ea-4184-8104-bef27b73b989@8cc3e3t.us12.safetunn.shop:443?&security=reality&flow=xtls-rprx-vision&pbk=7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI&sid=0fce982486ad9e62&fp=firefox&sni=8cc3e3t.us12.safetunn.shop&type=tcp&headerType=none&host=8cc3e3t.us12.safetunn.shop&path=%2F"
   },
   {
+    "name": "🇷🇺 روسیه",
+    "uri": "vless://20be5387-ac14-45ea-a9d5-9ceb89eb64da@196.240.6.121:443?&security=tls&fp=firefox&alpn=h2&sni=20be5387.ferrin.uk&type=xhttp"
+  },
+  {
+    "name": "🇷🇺 روسیه",
+    "uri": "vless://0a6d793d-c0a7-4085-ab1e-7a8273c6516e@196.240.4.23:443?&security=tls&fp=chrome&alpn=h2&sni=0a6d793d.ferrin.uk&type=xhttp"
+  },
+  {
+    "name": "🇦🇱 آلبانی",
+    "uri": "vless://991a2857-4944-42d7-b5da-cd62e102efee@144.31.129.48:443?security=reality&encryption=none&pbk=Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=fi1.s812331.shop&sid=e5853a24e1dcb789"
+  },
+  {
     "name": "🇩🇪 آلمان",
-    "ms": 1601,
-    "uri": "vless://eb5391dc-2b87-4141-9f8a-ce6956d8f979@168.119.97.118:443?security=reality&encryption=none&pbk=PCJTnX1bXxTj1kovn7SkKDWblbYkT4NAxhbHn_0Xw3E&headerType=none&fp=chrome&spx=%2F23e407b78105c99%3FTELEGRAM--BHb-Bub-B2lub-B2Hub-BHb-BHb-B2Hb-B2Hub-BHb-BHb--TELEGRAM&type=tcp&sni=images.apple.com&sid=ef94fb929a"
+    "uri": "vless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@202.61.246.28:443?security=reality&encryption=none&pbk=rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=d7f53772804d2cd0"
+  },
+  {
+    "name": "🇷🇺 روسیه",
+    "uri": "vless://4c922a45-0f84-449e-8bc9-99d9e2b7cf06@196.240.4.22:443?&security=tls&fp=firefox&alpn=h2&sni=4c922a45.ferrin.uk&type=xhttp"
+  },
+  {
+    "name": "🇺🇸 آمریکا",
+    "uri": "vless://3963f2bd-4aea-4461-b8e5-d485c76de9ce@154.9.247.40:443?&security=reality&flow=xtls-rprx-vision&pbk=5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I&sid=67e88077ab331caa&fp=chrome&sni=www.cloudflare.com&type=tcp&headerType=none&host=www.cloudflare.com&path=%2F"
+  },
+  {
+    "name": "🇩🇪 آلمان",
+    "uri": "vless://ae63fc82-33cf-4e57-abf1-431067ee54ff@179.254.166.8:443?sni=rankbackoff.cleanfoodshop.org&type=grpc&serviceName=/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/&fp=firefox&security=tls"
+  },
+  {
+    "name": "🇩🇪 آلمان",
+    "uri": "vless://adbd32cd-5086-413b-bb93-66b01ac33f7c@179.254.166.6:443?sni=voucherportal.cleanfoodshop.org&type=grpc&serviceName=/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/&fp=firefox&security=tls"
+  },
+  {
+    "name": "🇷🇸 صربستان",
+    "uri": "vless://6bdb99f8-ff57-48de-bc83-f81339e95337@150.40.126.36:443?sni=static-7wpa.sagereef.org&alpn=h2&type=grpc&serviceName=mobile.api.Event&fp=firefox&security=tls"
   }
-];
+]
+;
 const list = document.getElementById("list");
 const toast = document.getElementById("toast");
 NODES.forEach(n => {
