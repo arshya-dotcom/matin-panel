@@ -98,6 +98,16 @@ h1 { font-size: 1.5rem; font-weight: 700; }
 const NODES = 
 [
   {
+    "name": "🇩🇪 آلمان",
+    "uri": "vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@153.56.229.45:443?&security=reality&pbk=a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY&sid=8e80a263986b5eac&fp=chrome&sni=db66aft.ch1.h1clayd.click&type=tcp&headerType=none&host=db66aft.ch1.h1clayd.click&path=%2F",
+    "ms": 777
+  },
+  {
+    "name": "🇳🇪 نیجر",
+    "uri": "vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F",
+    "ms": 1873
+  },
+  {
     "name": "🇺🇸 آمریکا",
     "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
     "ms": null
@@ -120,11 +130,6 @@ const NODES =
   {
     "name": "🇵🇱 لهستان",
     "uri": "vless://743064d5-f1d6-4c04-bc2d-280eb047a750@144.31.171.20:443?encryption=none&fp=firefox&security=tls&sni=pl2.omgcloud.ru&type=grpc",
-    "ms": null
-  },
-  {
-    "name": "🇳🇪 نیجر",
-    "uri": "vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F",
     "ms": null
   },
   {
@@ -151,11 +156,6 @@ const NODES =
     "name": "🇫🇮 فنلاند",
     "uri": "vless://22ddd10f-c3c9-5f31-a315-1b8928b4a38c@77.83.247.149:443?security=reality&encryption=none&pbk=RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA&headerType=none&spx=%2F%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp&flow=xtls-rprx-vision&sni=www.cloudflare.com&sid=1b430b2d",
     "ms": null
-  },
-  {
-    "name": "🇩🇪 آلمان",
-    "uri": "vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@153.56.229.45:443?&security=reality&pbk=a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY&sid=8e80a263986b5eac&fp=chrome&sni=db66aft.ch1.h1clayd.click&type=tcp&headerType=none&host=db66aft.ch1.h1clayd.click&path=%2F",
-    "ms": null
   }
 ];
 const list = document.getElementById("list");
@@ -163,8 +163,8 @@ const toast = document.getElementById("toast");
 NODES.forEach(n => {
   const el = document.createElement("div");
   el.className = "node";
-  const ms = (n.ms != null) ? `<span class="node-ms">${n.ms} ms</span>` : "";
-  el.innerHTML = `<div><span class="node-name">${n.name}</span>${ms}</div><button class="copy-btn">کپی</button>`;
+  const ms = (n.ms != null) ? `<span class=\"node-ms\">${n.ms} ms</span>` : "";
+  el.innerHTML = `<div><span class=\"node-name\">${n.name}</span>${ms}</div><button class=\"copy-btn\">کپی</button>`;
   el.querySelector("button").onclick = () => {
     navigator.clipboard.writeText(n.uri).then(() => {
       toast.classList.add("show");
