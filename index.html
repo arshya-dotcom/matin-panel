@@ -95,69 +95,70 @@ h1 { font-size: 1.5rem; font-weight: 700; }
 </section>
 <div class="toast" id="toast">کپی شد!</div>
 <script>
-const NODES = [
+const NODES = 
+[
   {
     "name": "🇺🇸 آمریکا",
     "uri": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
-    "ms": 155
+    "ms": 152
   },
   {
     "name": "🇺🇸 آمریکا",
     "uri": "vless://5d35fcae-4237-4793-a486-9d10288e2e88@173.249.207.201:443?security=reality&encryption=none&pbk=0W0qZu1-eOksQDK3kM8pcea-UzJNR4hRBY0XkPLNy2E&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=aws.amazon.com&sid=d1c51c91c8878dc1",
-    "ms": 308
+    "ms": 296
   },
   {
     "name": "🇩🇪 آلمان",
     "uri": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi",
-    "ms": 373
+    "ms": 376
   },
   {
     "name": "🇫🇷 فرانسه",
     "uri": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@163.245.42.56:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi",
-    "ms": 380
+    "ms": 392
   },
   {
     "name": "🇨🇭 سوئیس",
     "uri": "vless://04bceda2-98aa-4de4-bdf5-868773e552bb@91.92.155.128:443?security=reality&encryption=none&pbk=yTEiEJGOb-Bq3rrT22utICzGBGM1DTe9uxjGqJYrAF8&headerType=none&fp=ios&type=tcp&flow=xtls-rprx-vision&sni=cdn.external.exit69.eclipsecore.is&sid=dbbdce4571ac9856",
-    "ms": 414
-  },
-  {
-    "name": "🇳🇱 هلند",
-    "uri": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@195.206.235.74:443?encryption=none&type=raw&security=reality&sni=f0d7aft.nl13.h1clayd.click&pbk=kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI&sid=8956c57cb4c4f8d2&headertype=none",
-    "ms": 478
+    "ms": 430
   },
   {
     "name": "🇩🇪 آلمان",
     "uri": "vless://6acbb906-839c-47eb-971a-9a1c4181c0d2@88.218.42.25:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=WQKkH8fhUL1HScfGdaVTAtCS-F1D5f-7NJgJ2gdwRyU&security=reality&sid=9c16f325&sni=www.microsoft.com&type=tcp",
-    "ms": 488
+    "ms": 499
   },
   {
     "name": "🇫🇮 فنلاند",
     "uri": "vless://fab71197-5598-4a76-bbae-2fa987aee399@45.15.165.61:443?security=reality&encryption=none&pbk=vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=fi.nepulsed.org&sid=2d68a3ea032368b8",
-    "ms": 552
-  },
-  {
-    "name": "🇩🇪 آلمان",
-    "uri": "vless://109fe686-024c-48cf-8f74-6a8e938a0464@24c-48cf-8-de-d.vitaminp.ir:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=24c-48cf-8-de-d.vitaminp.ir",
-    "ms": 660
-  },
-  {
-    "name": "🇳🇱 هلند",
-    "uri": "vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@48.103.230.79:443?encryption=none&fp=&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&security=reality&sid=5d790b096b251cd7&sni=6d0d3ct.se5.h1clayd.shop&type=tcp",
-    "ms": 1111
+    "ms": 502
   },
   {
     "name": "🇱🇻 لتونی",
     "uri": "vless://1b7f90cf-1fb9-4457-892a-a4c4eef01a9b@72.56.53.26:443?security=reality&encryption=none&pbk=JC22U77q6jkMdLSaJHu21s8dhQ-eVqhEYU2zVWmUgR8&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=status74.killershop.shop&sid=1b2a3f",
-    "ms": 1553
+    "ms": 503
+  },
+  {
+    "name": "🇳🇱 هلند",
+    "uri": "vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@48.103.230.79:443?encryption=none&fp=&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&security=reality&sid=5d790b096b251cd7&sni=6d0d3ct.se5.h1clayd.shop&type=tcp",
+    "ms": 514
   },
   {
     "name": "🇵🇱 لهستان",
     "uri": "vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@212.2.39.52:443?security=reality&encryption=none&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&headerType=none&fp=chrome&type=tcp&sni=8d3887t.nl25.h1clayd.shop&sid=3c32e1d148f1b29c",
-    "ms": 1859
+    "ms": 813
+  },
+  {
+    "name": "🇳🇱 هلند",
+    "uri": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@195.206.235.74:443?encryption=none&type=raw&security=reality&sni=f0d7aft.nl13.h1clayd.click&pbk=kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI&sid=8956c57cb4c4f8d2&headertype=none",
+    "ms": 1046
+  },
+  {
+    "name": "🇳🇱 هلند",
+    "uri": "vless://bc058e69-0444-4c7b-98da-bd67f0b143da@130.12.242.106:443?encryption=none&flow=xtls-rprx-vision&type=raw&security=reality&sni=deepl.com&fp=firefox&pbk=vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8&sid=15affa0af66dfc79&headertype=none",
+    "ms": 1207
   }
-];
-
+]
+;
 const list = document.getElementById("list");
 const toast = document.getElementById("toast");
 NODES.forEach(n => {
