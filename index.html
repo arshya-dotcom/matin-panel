@@ -1,1 +1,116 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کانفیگ‌های زنده</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --accent: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #2d3a4f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1rem;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.creator { color: var(--muted); font-size: 0.9rem; }
+h1 { font-size: 1.5rem; font-weight: 700; }
+.nodes { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+.node {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.node-name { font-size: 1.1rem; font-weight: 600; }
+.node-ms { color: var(--muted); font-size: 0.85rem; margin-right: 0.5rem; }
+.copy-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.copy-btn:active { opacity: 0.8; }
+.guide {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.guide h2 { color: var(--text); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="creator">سازنده: عرشیا</div>
+  <h1>کانفیگ‌های زنده</h1>
+</header>
+<section class="nodes" id="list"></section>
+<section class="guide">
+  <h2>راهنمای استفاده</h2>
+  روی دکمه «کپی» بزنید، سپس در v2rayNG / v2rayN / Nekobox لینک را وارد کنید (Add from clipboard).
+  کانفیگ‌ها از منابع عمومی جمع‌آوری و فیلتر شده‌اند. استفاده با مسئولیت خودتان است.
+</section>
+<div class="toast" id="toast">کپی شد!</div>
+<script>
+const NODES = [{"host":"45.144.112.55","uri":"vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a","ms":81,"name":"🇺🇸 آمریکا"},{"host":"82.148.230.250","uri":"vless://bc912911-ebd1-4df7-85aa-8173ff03637c@82.148.230.250:443?security=reality&encryption=none&pbk=sgtRcZvxxrP1uoF_5nYyz4C_hTwemsil4MRR0CUljwg&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=34d522eb873ccc55","ms":298,"name":"🇺🇸 آمریکا"},{"host":"9.247.23.209","uri":"vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi","ms":364,"name":"🇩🇪 آلمان"},{"host":"163.245.42.56","uri":"vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@163.245.42.56:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi","ms":374,"name":"🇫🇷 فرانسه"},{"host":"185.121.179.122","uri":"vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829","ms":381,"name":"🇳🇱 هلند"},{"host":"84.75.64.151","uri":"vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@84.75.64.151:443?&security=reality&pbk=Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg&sid=755b0495328ac861&fp=chrome&sni=c3c488t.de27.hopnode.icu&type=tcp&headerType=none&host=c3c488t.de27.hopnode.icu&path=%2F","ms":484,"name":"🇺🇸 آمریکا"},{"host":"162.35.101.177","uri":"vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@162.35.101.177:443?security=reality&encryption=none&pbk=cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk&fp=chrome&type=grpc&serviceName=99f2107b03f8&sni=0592efg.us8.h1clayd.click&sid=bd8f712209a9c283","ms":661,"name":"🇺🇸 آمریکا"},{"host":"24c-48cf-8-de-d.vitaminp.ir","uri":"vless://109fe686-024c-48cf-8f74-6a8e938a0464@24c-48cf-8-de-d.vitaminp.ir:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=24c-48cf-8-de-d.vitaminp.ir","ms":671,"name":"🇩🇪 آلمان"},{"host":"91.98.98.152","uri":"vless://e3861ee2-1512-496c-bd5f-c49ca2608776@91.98.98.152:443?security=reality&encryption=none&pbk=GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=www.asus.com&sid=158e0d07275f5969","ms":881,"name":"🇩🇪 آلمان"},{"host":"163.128.98.245","uri":"vless://999ccd5a-7f5d-4cd2-8686-176bb0dc507b@163.128.98.245:443?security=reality&encryption=none&pbk=ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=f85930b7b7fd1b57","ms":891,"name":"🇸🇬 سنگاپور"},{"host":"130.12.242.106","uri":"vless://bc058e69-0444-4c7b-98da-bd67f0b143da@130.12.242.106:443?security=reality&encryption=none&pbk=vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=deepl.com&sid=15affa0af66dfc79","ms":1023,"name":"🇳🇱 هلند"}];
+const list = document.getElementById("list");
+const toast = document.getElementById("toast");
+NODES.forEach(n => {
+  const el = document.createElement("div");
+  el.className = "node";
+  const ms = (n.ms != null) ? `<span class="node-ms">${n.ms} ms</span>` : "";
+  el.innerHTML = `<div><span class="node-name">${n.name}</span>${ms}</div><button class="copy-btn">کپی</button>`;
+  el.querySelector("button").onclick = () => {
+    navigator.clipboard.writeText(n.uri).then(() => {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1500);
+    });
+  };
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>
