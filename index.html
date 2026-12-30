@@ -54,8 +54,13 @@ function copyText(text) {
 NODES.forEach(n => {
   const el = document.createElement('div');
   el.className = 'node';
-  const latHtml = n.latency != null ? `<span class=\"lat\">${n.latency} ms</span>` : '';
-  el.innerHTML = `\n    <div class=\"name\">${n.name}</div>\n    <div class=\"meta\">\n      ${latHtml}\n      <button class=\"copy-btn\">کپی</button>\n    </div>`;
+  const latHtml = n.latency != null ? `<span class="lat">${n.latency} ms</span>` : '';
+  el.innerHTML = `
+    <div class="name">${n.name}</div>
+    <div class="meta">
+      ${latHtml}
+      <button class="copy-btn">کپی</button>
+    </div>`;
   el.querySelector('.copy-btn').onclick = (e) => { e.stopPropagation(); copyText(n.config); };
   el.onclick = () => copyText(n.config);
   list.appendChild(el);
