@@ -1,1 +1,111 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کانفیگ‌های زنده</title>
+<style>
+:root { --bg:#0f1419; --card:#1a2332; --accent:#3b82f6; --text:#e7e9ea; --muted:#8b98a5; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+.header { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; background:#15202b; border-bottom:1px solid #2f3336; }
+.creator { font-size:.9rem; color:var(--muted); }
+h1 { font-size:1.4rem; font-weight:700; }
+.container { max-width:800px; margin:0 auto; padding:1.5rem; }
+.guide { background:var(--card); padding:1rem; border-radius:12px; margin-bottom:1.5rem; font-size:.95rem; line-height:1.6; color:var(--muted); }
+.list { display:flex; flex-direction:column; gap:.75rem; }
+.node { background:var(--card); border-radius:12px; padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:.15s; border:1px solid transparent; }
+.node:hover { border-color:var(--accent); }
+.name { font-size:1.1rem; font-weight:600; }
+.meta { display:flex; align-items:center; gap:.6rem; font-size:.85rem; color:var(--muted); }
+.lat { background:#1e3a5f; color:#93c5fd; padding:.2rem .55rem; border-radius:999px; font-weight:600; }
+.copy-btn { background:var(--accent); color:#fff; border:none; padding:.45rem .9rem; border-radius:8px; font-size:.85rem; cursor:pointer; font-weight:600; }
+.copy-btn:active { transform:scale(.96); }
+.toast { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); background:#22c55e; color:#fff; padding:.6rem 1.2rem; border-radius:999px; font-weight:600; opacity:0; transition:.3s; pointer-events:none; }
+.toast.show { opacity:1; }
+@media (max-width:480px) { .node { flex-direction:column; align-items:flex-start; gap:.6rem; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="creator">سازنده: عرشیا</div>
+  <h1>کانفیگ‌های زنده</h1>
+</div>
+<div class="container">
+  <div class="guide">
+    برای استفاده، روی کانفیگ کلیک کنید یا دکمه کپی را بزنید. سپس در کلاینت (V2RayNG، Nekobox، Streisand و ...) وارد کنید. کانفیگ‌ها از لیست‌های عمومی تازه‌سازی‌شده و تست‌شده انتخاب شده‌اند.
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast">کپی شد!</div>
+<script>
+const NODES = [
+  {
+    "name": "🇺🇸 آمریکا",
+    "config": "vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a",
+    "latency": 112
+  },
+  {
+    "name": "🇺🇸 آمریکا",
+    "config": "vless://bc912911-ebd1-4df7-85aa-8173ff03637c@82.148.230.250:443?security=reality&encryption=none&pbk=sgtRcZvxxrP1uoF_5nYyz4C_hTwemsil4MRR0CUljwg&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=34d522eb873ccc55",
+    "latency": 213
+  },
+  {
+    "name": "🇩🇪 آلمان",
+    "config": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi",
+    "latency": 364
+  },
+  {
+    "name": "🇫🇷 فرانسه",
+    "config": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@163.245.42.56:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi",
+    "latency": 365
+  },
+  {
+    "name": "🇳🇱 هلند",
+    "config": "vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?security=reality&encryption=none&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=de.stream-node6.com&sid=98753667b2406829",
+    "latency": 380
+  },
+  {
+    "name": "🇩🇪 آلمان",
+    "config": "vless://e3861ee2-1512-496c-bd5f-c49ca2608776@91.98.98.152:443?security=reality&encryption=none&pbk=GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=www.asus.com&sid=158e0d07275f5969",
+    "latency": 415
+  },
+  {
+    "name": "🇳🇱 هلند",
+    "config": "vless://bc058e69-0444-4c7b-98da-bd67f0b143da@130.12.242.106:443?security=reality&encryption=none&pbk=vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=deepl.com&sid=15affa0af66dfc79",
+    "latency": 546
+  },
+  {
+    "name": "🇸🇬 سنگاپور",
+    "config": "vless://999ccd5a-7f5d-4cd2-8686-176bb0dc507b@163.128.98.245:443?security=reality&encryption=none&pbk=ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=f85930b7b7fd1b57",
+    "latency": 951
+  }
+];
+
+const list = document.getElementById("list");
+const toast = document.getElementById("toast");
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1500);
+  });
+}
+
+NODES.forEach(n => {
+  const el = document.createElement("div");
+  el.className = "node";
+  const latHtml = n.latency != null ? `<span class="lat">${n.latency} ms</span>` : "";
+  el.innerHTML = `
+    <div class="name">${n.name}</div>
+    <div class="meta">
+      ${latHtml}
+      <button class="copy-btn">کپی</button>
+    </div>`;
+  el.querySelector(".copy-btn").onclick = (e) => { e.stopPropagation(); copyText(n.config); };
+  el.onclick = () => copyText(n.config);
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>
